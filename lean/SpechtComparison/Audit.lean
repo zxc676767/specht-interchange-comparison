@@ -22,3 +22,10 @@ import SpechtComparison
 #print axioms SpechtComparison.spectral_gap_criterion_refined
 #print axioms SpechtComparison.regular_graph_bottom_hooks
 #print axioms SpechtComparison.regular_graph_n5_nonhook
+#print axioms SpechtComparison.k2b_M2_upper_bounds
+#print axioms SpechtComparison.k2b_all_tau_ge_two
+#print axioms SpechtComparison.k2b_m1_ge2_strict_two_thirds
+#print axioms SpechtComparison.k2b_m1_ge2_partition
+#print axioms SpechtComparison.k2b_m1_eq1_gap2_strict_two_thirds
+#print axioms SpechtComparison.k2b_m1_eq1_gap1_strict_two_thirds
+#print axioms SpechtComparison.k2b_asymptotic_infimum

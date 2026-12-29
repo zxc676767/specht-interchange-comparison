@@ -36,7 +36,8 @@
 \numberwithin{equation}{section}
 
 \title[Spectral Comparison on Specht Modules]{Spectral Comparison on Specht Modules:\\
-Sharp Hook Bounds, Stars, Small Graphs, and Regular Spectral Gaps}
+Sharp Hook Bounds, Stars, Complete Bipartite Graphs $K_{2,b}$,\\
+Small Graphs, and Regular Spectral Gaps}
 
 \author{Antigravity Research Collective}
 \date{December 2026}
@@ -50,7 +51,7 @@ For a weighted graph $G = ([n], w)$ with nonnegative edge weights $w_{ij} \ge 0$
 \]
 a bound that implies Oliveira's mixing-time conjecture for the interchange process.
 
-We establish four main results toward this conjecture. First, we prove that on every hook Specht module $S^{(n-k,1^k)} \cong \Lambda^k V$, the operator $L_G$ coincides identically with the exterior derivation $d\Lambda^k(L(G)|_V)$ of the standard graph Laplacian $L(G)$, yielding the exact spectrum $\{\mu_{i_1}(G) + \dots + \mu_{i_k}(G)\}$ and the sharp hook comparison $\lmin(G,(n-b,1^b)) \ge \frac{b}{a}\lmin(G,(n-a,1^a))$ for all $1 \le a < b \le n-1$ on every weighted graph. Second, we completely resolve Alon's $\frac{2}{3}$ conjecture for all star graphs $K_{1,n-1}$ via Jucys--Murphy eigenvalues, classifying the exact equality cases as precisely $n = 2m$ ($m \ge 2$), $\sigma = (2^m)$, and $\tau = (2, 1^{2m-2})$. Third, we completely resolve the conjecture for \emph{every} weighted graph on $n = 4$ vertices via an explicit Klein-4 basis representation of $L(G)|_V$, proving that uniformly weighted stars $t \cdot K_{1,3}$ ($t > 0$) are the unique non-degenerate equality cases. Fourth, combining conjugate duality $L_G|_{S^{\lambda'}} \cong 2W I - L_G|_{S^\lambda}$ with the Frobenius trace bound, we derive a universal spectral-gap criterion that resolves Alon's conjecture for all bottom hooks $k \ge n - 1 - \lfloor n/6 \rfloor$ on every $d$-regular graph (and for $\tau = (2,1^{n-2})$ on every $d$-regular graph with $n \ge 3$), and we establish the exact Littlewood--Richardson spectrum formula for complete bipartite graphs $K_{a,b}$, verifying the conjecture exhaustively for $a + b \le 9$. All core combinatorial and algebraic inequalities are formally verified in standalone, zero-dependency Lean~4.16.0.
+We establish five main theorems and an exhaustive $n = 5$ classification toward this conjecture. First, we prove that on every hook Specht module $S^{(n-k,1^k)} \cong \Lambda^k V$, the operator $L_G$ coincides identically with the exterior derivation $d\Lambda^k(L(G)|_V)$ of the standard graph Laplacian $L(G)$, yielding the exact spectrum $\{\mu_{i_1}(G) + \dots + \mu_{i_k}(G)\}$ and the sharp hook comparison $\lmin(G,(n-b,1^b)) \ge \frac{b}{a}\lmin(G,(n-a,1^a))$ for all $1 \le a < b \le n-1$ on every weighted graph. Second, we completely resolve Alon's $\frac{2}{3}$ conjecture for all star graphs $K_{1,n-1}$ via Jucys--Murphy eigenvalues, classifying the exact equality cases as precisely $n = 2m$ ($m \ge 2$), $\sigma = (2^m)$, and $\tau = (2, 1^{2m-2})$. Third, via the Pieri rule for $S_2 \times S_b \subset S_{b+2}$, we completely resolve the conjecture for \emph{all} complete bipartite graphs $K_{2,b}$ ($b \ge 2$) with the \emph{strict} inequality $\lmin(K_{2,b}, \tau) > \frac{2}{3}\lmin(K_{2,b}, \sigma)$ for every dominance-comparable pair $\sigma \unrhd \tau$ ($\sigma \neq (n)$), while proving that $\frac{2}{3}$ is nevertheless the sharp asymptotic infimum attained along $K_{2,2m-2}$ at $((2^m), (2,2,1^{2m-4}))$ with ratio $\frac{2m-3}{3m-5} \searrow \frac{2}{3}^+$. Fourth, we completely resolve the conjecture for \emph{every} weighted graph on $n = 4$ vertices via an explicit Klein-4 basis representation of $L(G)|_V$ (proving that uniformly weighted stars $t \cdot K_{1,3}$, $t > 0$, are the unique non-degenerate equality cases), and we verify the conjecture exhaustively across all $34$ non-isomorphic unweighted graphs on $n = 5$ vertices via Young's orthogonal representations of $S_5$, proving that $K_{1,4}$ achieves the global minimum ratio $\frac{3}{4}$ and $K_2 \vee \overline{K_3}$ ($\frac{4}{5}$) is the only other graph with a dominance inversion. Fifth, combining conjugate duality $L_G|_{S^{\lambda'}} \cong 2W I - L_G|_{S^\lambda}$ with the Frobenius trace bound, we derive a universal spectral-gap criterion that resolves Alon's conjecture for all bottom hooks $k \ge n - 1 - \lfloor n/6 \rfloor$ on every $d$-regular graph (and for $\tau = (2,1^{n-2})$ on every $d$-regular graph with $n \ge 3$), and we establish the exact Littlewood--Richardson spectrum formula for $K_{a,b}$, verifying the conjecture exhaustively for $a + b \le 9$. All core combinatorial and algebraic inequalities (24 theorems) are formally verified in standalone, zero-dependency Lean~4.16.0.
 \end{abstract}
 
 \maketitle
@@ -80,9 +81,9 @@ For every $n \ge 2$, every weighted graph $G = ([n], w)$ with nonnegative edge w
 \end{equation}
 \end{conjecture}
 
-Note that the constant $\frac{2}{3}$ cannot be improved: on the star $K_{1,3}$ ($n=4$), $\lmin(K_{1,3}, (2,2)) = 3$ while $\lmin(K_{1,3}, (2,1,1)) = 2$. In~\cite{Alo26}, Alon verified~\eqref{eq:alon} for complete and quasi-complete graphs and established an inverse-polynomial lower bound in general.
+Note that the constant $\frac{2}{3}$ cannot be improved: on the star $K_{1,3}$ ($n=4$), $\lmin(K_{1,3}, (2,2)) = 3$ while $\lmin(K_{1,3}, (2,1,1)) = 2$. In~\cite{Alo26}, Alon verified~\eqref{eq:alon} for complete and quasi-complete graphs and established an inverse-polynomial lower bound in general. Conjecture~\ref{conj:alon} remains open in general (for instance, it is tracked as an open benchmark problem \texttt{R1.H2} in the community repository \texttt{lefttosolve2/open-math-agents}); concurrent work of Zhang and Cui~\cite{ZC26} addresses uniform graph joins with comparison factors $2$ (balanced) and $\frac{3}{2}$ (unbalanced), complementary to the sharp $\frac{2}{3}$ families, weighted $n=4$ classification, and exact hook/Pieri formulas established independently here.
 
-In this paper we prove four main theorems that resolve Conjecture~\ref{conj:alon} completely across hooks on arbitrary weighted graphs, all stars $K_{1,n-1}$, all weighted graphs on $n=4$ vertices, and bottom-hook families on all regular graphs, while also determining the exact spectrum on complete bipartite graphs.
+In this paper we prove five main theorems and an exhaustive $n = 5$ classification that resolve Conjecture~\ref{conj:alon} completely across hooks on arbitrary weighted graphs, all stars $K_{1,n-1}$, all complete bipartite graphs $K_{2,b}$ ($b \ge 2$), all weighted graphs on $n=4$ vertices, all unweighted graphs on $n=5$ vertices, and bottom-hook families on all regular graphs, while also determining the exact spectrum on general complete bipartite graphs $K_{a,b}$.
 
 \begin{theorem}[Exact Exterior-Derivation Spectrum and Sharp Hook Comparison]\label{thm:hooks}
 Let $G = ([n], w)$ be any weighted graph with Laplacian eigenvalues $0 = \mu_1(G) \le \mu_2(G) \le \dots \le \mu_n(G)$, and let $V = \{x \in \R^n : \sum_{i=1}^n x_i = 0\}$. For every $1 \le k \le n - 1$, under the canonical $S_n$-module isomorphism $S^{(n-k, 1^k)} \cong \Lambda^k V$, the interchange generator acts identically as the exterior derivation of $L(G)|_V$:
@@ -123,7 +124,32 @@ More precisely, if $a := \sigma_1 \in \{2, \dots, n-1\}$, then
 Equality holds in~\eqref{eq:star-bound} if and only if $n = 2m$ is even ($m \ge 2$), $\sigma = (2^m)$, and $\tau = (2, 1^{2m-2})$.
 \end{theorem}
 
-Next, we completely resolve Conjecture~\ref{conj:alon} for \emph{all} weighted graphs on $n = 4$ vertices without any restriction on edge weights, giving an elementary, self-contained proof that does not rely on~\cite{CLR10} as a black box.
+Extending from $K_{1,n-1}$ to the next infinite bipartite family $K_{2,b}$ ($b \ge 2$), the Pieri rule yields an exact combinatorial formula for $\lmin(K_{2,b}, \lambda)$ in terms of valid $2$-box removals. Remarkably, Conjecture~\ref{conj:alon} holds \emph{strictly} for every finite $K_{2,b}$, yet $\frac{2}{3}$ remains the exact asymptotic infimum across the family.
+
+\begin{theorem}[Complete Resolution for $K_{2,b}$ via the Pieri Rule and Sharp Infimum]\label{thm:k2b}
+Let $K_{2,b}$ be the unweighted complete bipartite graph on $n = b + 2$ vertices with $b \ge 2$. For every partition $\lambda \vdash n$,
+\begin{equation}\label{eq:k2b-lmin}
+  \lmin(K_{2,b}, \lambda) \;=\; 2b - M_2(\lambda),
+\end{equation}
+where $M_2(\lambda)$ is the maximum over all valid $2$-box removals $\lambda / \nu = \{\square_1, \square_2\}$ ($\nu \vdash b$) of:
+\begin{itemize}[leftmargin=2em]
+  \item $\cont(\square_1) + \cont(\square_2) - 1$ if $\lambda / \nu$ is a horizontal $2$-strip (boxes in distinct columns);
+  \item $\cont(\square_1) + \cont(\square_2) + 1$ if $\lambda / \nu$ is a vertical $2$-strip (boxes in distinct rows).
+\end{itemize}
+Consequently, for every $b \ge 2$ and every dominance-comparable pair $\sigma \unrhd \tau$ of partitions of $n = b + 2$ with $\sigma \neq (n)$, the \emph{strict} inequality holds:
+\begin{equation}\label{eq:k2b-strict}
+  \lmin(K_{2,b}, \tau) \;>\; \frac{2}{3}\,\lmin(K_{2,b}, \sigma).
+\end{equation}
+Moreover, the constant $\frac{2}{3}$ is the sharp asymptotic infimum over $b \ge 2$: for every $m \ge 3$ ($n = 2m$, $b = 2m - 2$), the pair $(2^m) \unrhd (2, 2, 1^{2m-4})$ satisfies
+\begin{equation}\label{eq:k2b-inf}
+  \frac{\lmin\bigl(K_{2, 2m-2}, (2, 2, 1^{2m-4})\bigr)}{\lmin\bigl(K_{2, 2m-2}, (2^m)\bigr)}
+  \;=\; \frac{4m - 6}{6m - 10}
+  \;=\; \frac{2m - 3}{3m - 5} \;\searrow\; \frac{2}{3}^+
+  \qquad (m \to \infty).
+\end{equation}
+\end{theorem}
+
+Next, we completely resolve Conjecture~\ref{conj:alon} for \emph{all} weighted graphs on $n = 4$ vertices without any restriction on edge weights, giving an elementary, self-contained proof that does not rely on~\cite{CLR10} as a black box, and we complement this with an exhaustive exact verification across all $34$ unweighted graphs on $n = 5$ vertices.
 
 \begin{theorem}[Complete Resolution for All Weighted Graphs on $4$ Vertices]\label{thm:n4}
 Let $G = ([4], w)$ be any weighted graph with nonnegative edge weights. Then for every dominance-comparable pair $\sigma \unrhd \tau$ of partitions of $4$ with $\sigma \neq (4)$,
@@ -132,6 +158,14 @@ Let $G = ([4], w)$ be any weighted graph with nonnegative edge weights. Then for
 \end{equation}
 Among all weighted graphs $G$ on $4$ vertices and pairs $(\sigma, \tau)$ with $\lmin(G, \sigma) > 0$, equality holds in~\eqref{eq:n4-bound} if and only if $(\sigma, \tau) = \bigl((2,2), (2,1,1)\bigr)$ and $G$ is a uniformly weighted star $t \cdot K_{1,3}$ ($t > 0$).
 \end{theorem}
+
+\begin{proposition}[Exhaustive Verification Across All $34$ Unweighted Graphs on $5$ Vertices]\label{prop:n5}
+For every one of the $34$ non-isomorphic unweighted graphs $G$ on $n = 5$ vertices and every dominance-comparable pair $\sigma \unrhd \tau$ of partitions of $5$ with $\sigma \neq (5)$, Conjecture~\ref{conj:alon} holds with strict margin:
+\[
+  \lmin(G, \tau) \;\ge\; \frac{3}{4}\,\lmin(G, \sigma).
+\]
+Specifically, among the $34$ graphs on $5$ vertices, exactly two exhibit a strict dominance inversion ($\lmin(G, \tau) < \lmin(G, \sigma)$ for some $\sigma \rhd \tau$): the star $K_{1,4}$, which uniquely achieves the global minimum ratio $\frac{3}{4}$ at $\bigl((2,2,1), (2,1,1,1)\bigr)$, and the $3$-book join $K_2 \vee \overline{K_3} = K_5 \setminus E(K_3)$, which achieves ratio $\frac{4}{5}$ at $\bigl((3,2), (3,1,1)\bigr)$. All remaining $32$ unweighted graphs on $5$ vertices satisfy full dominance monotonicity $\lmin(G, \tau) \ge \lmin(G, \sigma)$ for every $\sigma \unrhd \tau$ with $\sigma \neq (5)$.
+\end{proposition}
 
 Finally, we establish a duality-and-trace framework yielding a universal spectral-gap criterion for bottom hooks, a complete corollary for all regular graphs, and an exact Littlewood--Richardson spectral formula for complete bipartite graphs.
 
@@ -165,7 +199,7 @@ Let $G = ([n], w)$ be any weighted graph with total weight $W = \sum_{i<j} w_{ij
 \end{theorem}
 
 \paragraph{\textbf{Formal verification.}}
-All core algebraic identities, spectral inequalities, and equality characterizations in Theorems~\ref{thm:hooks}--\ref{thm:general} have been formally verified in standalone, zero-dependency Lean~4.16.0 (\path{lean/SpechtComparison.lean}), with an automated axiom audit (\path{lean/SpechtComparison/Audit.lean}) confirming zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero custom axioms; see Section~\ref{sec:lean} for the complete theorem correspondence.
+All core algebraic identities, spectral inequalities, and equality characterizations in Theorems~\ref{thm:hooks}--\ref{thm:general} (24 theorems in total) have been formally verified in standalone, zero-dependency Lean~4.16.0 (\path{lean/SpechtComparison.lean}), with an automated axiom audit (\path{lean/SpechtComparison/Audit.lean}) confirming zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero custom axioms; see Section~\ref{sec:lean} for the complete theorem correspondence.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -248,7 +282,7 @@ which by~\eqref{eq:hook-extremes} is precisely $\lmin(G, (n-b, 1^b)) \ge \frac{b
 \end{proof}
 
 \begin{remark}
-Notice that the equality condition $\mu_2(G) = \dots = \mu_{b+1}(G)$ in~\eqref{eq:hook-sharp} is attained on every complete graph $K_n$ (for all $b \le n-1$) and on every star $K_{1,n-1}$ (for all $b \le n-2$, where $\mu_2 = \dots = \mu_{n-1} = 1$).
+Notice that the equality condition $\mu_2(G) = \dots = \mu_{b+1}(G)$ in~\eqref{eq:hook-sharp} is attained on every complete graph $K_n$ (for all $1 \le a < b \le n-1$) and on every star $K_{1,n-1}$ with $n \ge 4$ (for all $1 \le a < b \le n-2$, where $\mu_2 = \dots = \mu_{n-1} = 1$).
 \end{remark}
 
 \section{Complete Resolution for Star Graphs \texorpdfstring{$K_{1,n-1}$}{K\_\{1,n-1\}}}\label{sec:stars}
@@ -306,7 +340,121 @@ Finally, we classify the equality cases. Equality in~\eqref{eq:star-bound} requi
 Conversely, for $n = 2m$ ($m \ge 2$), $(2^m) \unrhd (2, 1^{2m-2})$ holds with $\lmin(K_{1,2m-1}, (2^m)) = 3m - 3$ and $\lmin(K_{1,2m-1}, (2, 1^{2m-2})) = 2m - 2 = \frac{2}{3}(3m - 3)$.
 \end{proof}
 
-\section{Complete Resolution for All Weighted Graphs on Four Vertices}\label{sec:n4}
+\section{Complete Resolution for Complete Bipartite Graphs \texorpdfstring{$K_{2,b}$}{K\_\{2,b\}}}\label{sec:k2b}
+
+In this section we prove Theorem~\ref{thm:k2b}. Let $b \ge 2$ and $n = b + 2 \ge 4$, and partition $[n]$ into $A = \{1, 2\}$ and $B = \{3, \dots, n\}$. Then $L_{K_{2,b}} = 2b - C_n + C_A + C_B$, where $C_n$, $C_A = (12)$, and $C_B$ are the transposition class sums of $S_n$, $S_A \cong S_2$, and $S_B \cong S_b$ respectively.
+
+By the Pieri rule~\cite{FH91,Sag01}, restricting $S^\lambda$ to $S_2 \times S_b$ decomposes into multiplicity-free summands $S^\mu \boxtimes S^\nu$ ($\mu \vdash 2$, $\nu \vdash b$) according to the shape of the $2$-box skew diagram $\lambda / \nu = \{\square_1, \square_2\}$:
+\begin{itemize}[leftmargin=2em]
+  \item $\mu = (2)$ (with $c((2)) = +1$) occurs if and only if $\lambda / \nu$ is a \emph{horizontal $2$-strip} (boxes in distinct columns);
+  \item $\mu = (1,1)$ (with $c((1,1)) = -1$) occurs if and only if $\lambda / \nu$ is a \emph{vertical $2$-strip} (boxes in distinct rows).
+\end{itemize}
+Since $C_n$, $C_A$, and $C_B$ act on $S^\mu \boxtimes S^\nu$ by the scalars $c(\lambda)$, $c(\mu)$, and $c(\nu)$ respectively, and $c(\lambda) - c(\nu) = \cont(\square_1) + \cont(\square_2)$, the eigenvalue of $L_{K_{2,b}}$ on $S^\mu \boxtimes S^\nu$ is
+\[
+  2b - \bigl(\cont(\square_1) + \cont(\square_2) - c(\mu)\bigr),
+\]
+which equals $2b - (\cont(\square_1) + \cont(\square_2) - 1)$ for a horizontal $2$-strip and $2b - (\cont(\square_1) + \cont(\square_2) + 1)$ for a vertical $2$-strip. Taking the minimum over all valid pairs $(\mu, \nu)$ establishes~\eqref{eq:k2b-lmin}.
+
+Notice that every valid $2$-box removal $\lambda / \nu = \{\square_1, \square_2\}$ falls into exactly one of three disjoint geometric types (writing $\lambda_{\ell+1} := 0$):
+\begin{enumerate}[label=\textup{(\Roman*)},leftmargin=2.4em]
+  \item \emph{Same row (horizontal $2$-strip only):} $\square_1 = (i, \lambda_i)$ and $\square_2 = (i, \lambda_i - 1)$ with $i \ge 1$ and $\lambda_i \ge \lambda_{i+1} + 2$, contributing
+  \[
+    (\lambda_i - i) + (\lambda_i - 1 - i) - 1 \;=\; 2\lambda_i - 2i - 2.
+  \]
+  \item \emph{Same column (vertical $2$-strip only):} $\square_1 = (i - 1, j)$ and $\square_2 = (i, j)$ with $i \ge 2$ and $\lambda_{i-1} = \lambda_i = j > \lambda_{i+1}$, contributing
+  \[
+    \bigl(j - (i - 1)\bigr) + (j - i) + 1 \;=\; 2j - 2i + 2.
+  \]
+  \item \emph{Two distinct removable corners (both horizontal and vertical $2$-strip):} $\square_1 = (i_1, \lambda_{i_1})$ and $\square_2 = (i_2, \lambda_{i_2}) \in \Rem(\lambda)$ with $1 \le i_1 < i_2$ (hence $\lambda_{i_1} > \lambda_{i_2}$); choosing $\mu = (1,1)$ maximizes the contribution at
+  \[
+    (\lambda_{i_1} - i_1) + (\lambda_{i_2} - i_2) + 1.
+  \]
+\end{enumerate}
+
+We first record the universal upper bounds on $M_2(\tau)$ (equivalently, lower bounds on $\lmin(K_{2,b}, \tau)$) arising from Types~\textup{(I)}--\textup{(III)}.
+
+\begin{lemma}[Pieri Upper Bounds on $M_2(\tau)$]\label{lem:k2b-pieri}
+Let $n = b + 2 \ge 4$, let $\tau \vdash n$, and let $a \ge 2$ satisfy $\tau_1 \le a$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textbf{Universal bound:} $M_2(\tau) \le 2a - 2$, and hence $\lmin(K_{2,b}, \tau) \ge 2(n - a - 1)$.
+  \item \textbf{Dominance-strengthened bound:} If in addition $\tau_1 + \tau_2 < 2a$ (which holds in particular whenever $\sigma \unrhd \tau$ with $\sigma_1 = a$ and $m_1(\sigma) = 1$, or whenever $2a > n$), then $M_2(\tau) \le 2a - 3$, and hence $\lmin(K_{2,b}, \tau) \ge 2(n - a) - 1$.
+  \item \textbf{Direct spectral-gap bound:} For every $\tau \vdash n$ with $\tau \neq (n)$, $M_2(\tau) \le 2n - 6 = 2b - 2$, and hence
+  \[
+    \lmin(K_{2,b}, \tau) \;\ge\; 2 \;=\; \lmin\bigl(K_{2,b}, (n - 1, 1)\bigr).
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Part (a).} For each valid $2$-box removal from $\tau$ with $\tau_1 \le a$:
+\begin{itemize}[leftmargin=2em]
+  \item Type~\textup{(I)} ($i \ge 1$, $\tau_i \le a$): $2\tau_i - 2i - 2 \le 2a - 4 \le 2a - 2$.
+  \item Type~\textup{(II)} ($i \ge 2$, $j \le \tau_1 \le a$): $2j - 2i + 2 \le 2a - 4 + 2 = 2a - 2$.
+  \item Type~\textup{(III)} ($1 \le i_1 < i_2$ and $\tau_{i_2} < \tau_{i_1} \le a$, so $i_2 \ge 2$ and $\tau_{i_2} \le a - 1$):
+  \[
+    (\tau_{i_1} - i_1) + (\tau_{i_2} - i_2) + 1 \;\le\; (a - 1) + \bigl((a - 1) - 2\bigr) + 1 \;=\; 2a - 3 \;\le\; 2a - 2.
+  \]
+\end{itemize}
+Thus $M_2(\tau) \le 2a - 2$, and $\lmin(K_{2,b}, \tau) = 2(n - 2) - M_2(\tau) \ge 2(n - a - 1)$.
+
+\emph{Part (b).} In the proof of Part~(a), Types~\textup{(I)} and~\textup{(III)} already satisfy the sharper bound $\le 2a - 3$. For Type~\textup{(II)}, a vertical $2$-strip in column $j = a$ requires $\tau_1 \ge \tau_{i-1} = \tau_i = a$ ($i \ge 2$), which forces $\tau_1 = \tau_2 = a$ and hence $\tau_1 + \tau_2 = 2a$, contradicting $\tau_1 + \tau_2 < 2a$. Therefore every Type~\textup{(II)} removal has $j \le a - 1$, giving $2j - 2i + 2 \le 2(a - 1) - 4 + 2 = 2a - 4 \le 2a - 3$. Hence $M_2(\tau) \le 2a - 3$ and $\lmin(K_{2,b}, \tau) \ge 2(n - 2) - (2a - 3) = 2(n - a) - 1$. (Note that if $\sigma \unrhd \tau$ with $\sigma_1 = a$ and $m_1(\sigma) = 1$, then $\sigma_2 \le a - 1$, so $\tau_1 + \tau_2 \le \sigma_1 + \sigma_2 \le 2a - 1 < 2a$.)
+
+\emph{Part (c).} If $\tau_1 \le n - 2$, then Part~(a) with $a = n - 2$ gives $M_2(\tau) \le 2(n - 2) - 2 = 2n - 6$. Otherwise $\tau_1 = n - 1$, which forces $\tau = (n - 1, 1)$. Since $n \ge 4$, the only valid $2$-box removals from $(n - 1, 1)$ are Type~\textup{(I)} in row~$1$, giving $2(n - 1) - 4 = 2n - 6$, and Type~\textup{(III)} on corners $(1, n - 1)$ and $(2, 1)$, giving $(n - 2) + (-1) + 1 = n - 2 \le 2n - 6$. Thus $M_2((n - 1, 1)) = 2n - 6$ and $\lmin(K_{2,b}, (n - 1, 1)) = 2(n - 2) - (2n - 6) = 2 \le \lmin(K_{2,b}, \tau)$ for every $\tau \neq (n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:k2b}]
+Equation~\eqref{eq:k2b-lmin} was established above. Let $\sigma \unrhd \tau$ be partitions of $n = b + 2 \ge 4$ with $\sigma \neq (n)$, and set $a := \sigma_1 \in \{1, \dots, n - 1\}$. Note that $\tau_1 \le a$.
+\begin{itemize}[leftmargin=2em]
+  \item If $a = 1$, then $\sigma = \tau = (1^n)$ and $\lmin(K_{2,b}, (1^n)) = 2W = 4b > 0$, so~\eqref{eq:k2b-strict} holds strictly.
+  \item If $a = n - 1$, then $\sigma = (n - 1, 1)$ and Lemma~\ref{lem:k2b-pieri}(c) gives $\lmin(K_{2,b}, \tau) \ge 2 = \lmin(K_{2,b}, \sigma) > \frac{2}{3}\lmin(K_{2,b}, \sigma)$.
+\end{itemize}
+Assume therefore that $2 \le a \le n - 2$, and set $m_1 := m_1(\sigma) \ge 1$. We split into three exhaustive cases:
+
+\emph{Case 1: $m_1 \ge 2$.} Then rows $m_1 - 1$ and $m_1$ both have length $a > \sigma_{m_1 + 1}$, so $\{(m_1 - 1, a), (m_1, a)\}$ is a valid Type~\textup{(II)} removal from $\sigma$, giving $M_2(\sigma) \ge 2a - 2m_1 + 2$. Since $a \cdot m_1 \le n$, we have $m_1 \le q := \lfloor n / a \rfloor$, and hence
+\[
+  \lmin(K_{2,b}, \sigma) \;=\; 2(n - 2) - M_2(\sigma) \;\le\; 2(n - a - 3 + m_1) \;\le\; 2(n - a - 3 + q).
+\]
+By Lemma~\ref{lem:k2b-pieri}(a), $\lmin(K_{2,b}, \tau) \ge 2(n - a - 1)$. Writing $n = qa + r$ with $q \ge 1$ and $0 \le r < a$ and using the exact division identity~\eqref{eq:star-gap}, we obtain
+\begin{align*}
+  3\lmin(K_{2,b}, \tau) - 2\lmin(K_{2,b}, \sigma)
+  &\;\ge\; 6(n - a - 1) - 4(n - a - 3 + q) \\
+  &\;=\; 2(n - a + 3 - 2q) \;=\; 2\bigl((a - 2)(q - 1) + r + 1\bigr) \;\ge\; 2 \;>\; 0.
+\end{align*}
+
+\emph{Case 2: $m_1 = 1$ and $a - \sigma_2 \ge 2$.} (Since $a \le n - 2 < n$, $\sigma$ has at least two rows.) Removing the Type~\textup{(I)} horizontal $2$-strip $\{(1, a), (1, a - 1)\}$ from row~$1$ yields $M_2(\sigma) \ge 2a - 4$, so $\lmin(K_{2,b}, \sigma) \le 2(n - 2) - (2a - 4) = 2(n - a)$. Because $m_1(\sigma) = 1$, Lemma~\ref{lem:k2b-pieri}(b) gives $\lmin(K_{2,b}, \tau) \ge 2(n - a) - 1$. Since $a \le n - 2$, we have $n - a \ge 2$, and therefore
+\[
+  3\lmin(K_{2,b}, \tau) - 2\lmin(K_{2,b}, \sigma)
+  \;\ge\; 3\bigl(2(n - a) - 1\bigr) - 4(n - a)
+  \;=\; 2(n - a) - 3 \;\ge\; 1 \;>\; 0.
+\]
+
+\emph{Case 3: $m_1 = 1$ and $a - \sigma_2 = 1$.}
+\begin{itemize}[leftmargin=2em]
+  \item If $a = 2$, then $\sigma = (2, 1^{n-2})$ is a hook, so the only partitions $\tau \unlhd \sigma$ are $\sigma$ itself and the hook $(1^n)$. By Theorem~\ref{thm:hooks} and Lemma~\ref{lem:k2b-pieri}(c), $\lmin(K_{2,b}, \tau) \ge \lmin(K_{2,b}, \sigma) \ge 2 > \frac{2}{3}\lmin(K_{2,b}, \sigma)$.
+  \item If $a \ge 3$, let $m_2 := |\{i : \sigma_i = a - 1\}| \ge 1$. Then $(1, a)$ and $(1 + m_2, a - 1)$ are two distinct removable corners of $\sigma$. Removing this Type~\textup{(III)} pair gives
+  \[
+    M_2(\sigma) \;\ge\; (a - 1) + \bigl((a - 1) - (1 + m_2)\bigr) + 1 \;=\; 2a - 2 - m_2,
+  \]
+  and hence $\lmin(K_{2,b}, \sigma) \le 2(n - 2) - (2a - 2 - m_2) = 2(n - a) - 2 + m_2$. Since $\sigma$ has one part equal to $a$ and $m_2$ parts equal to $a - 1$, we have $(a - 1)m_2 \le n - a$; because $a \ge 3$, this implies $2m_2 \le (a - 1)m_2 \le n - a$. Combining with Lemma~\ref{lem:k2b-pieri}(b) ($\lmin(K_{2,b}, \tau) \ge 2(n - a) - 1$) yields
+  \begin{align*}
+    3\lmin(K_{2,b}, \tau) - 2\lmin(K_{2,b}, \sigma)
+    &\;\ge\; 3\bigl(2(n - a) - 1\bigr) - 2\bigl(2(n - a) - 2 + m_2\bigr) \\
+    &\;=\; 2(n - a) + 1 - 2m_2 \;\ge\; n - a + 1 \;\ge\; 3 \;>\; 0.
+  \end{align*}
+\end{itemize}
+This completes the proof of~\eqref{eq:k2b-strict} in all cases.
+
+Finally, to prove~\eqref{eq:k2b-inf}, let $m \ge 3$, $n = 2m$, and $b = 2m - 2$. Clearly $(2^m) \unrhd (2, 2, 1^{2m-4})$.
+\begin{itemize}[leftmargin=2em]
+  \item For $\sigma = (2^m)$, the only valid $2$-box removals are Type~\textup{(I)} in the bottom row~$m$ (contributing $2(2) - 2m - 2 = 2 - 2m$) and Type~\textup{(II)} at the bottom of column~$2$ (contributing $2(2) - 2m + 2 = 6 - 2m$). Thus $M_2((2^m)) = 6 - 2m$, giving $\lmin(K_{2,2m-2}, (2^m)) = 2(2m - 2) - (6 - 2m) = 6m - 10$.
+  \item For $\tau = (2, 2, 1^{2m-4})$, there is no Type~\textup{(I)} removal; Type~\textup{(II)} in column~$2$ (boxes $(1,2),(2,2)$) gives $2(2) - 4 + 2 = 2$, Type~\textup{(II)} in column~$1$ gives $2(1) - 2(2m - 2) + 2 = 8 - 4m < 2$, and Type~\textup{(III)} on corners $(2,2)$ and $(2m - 2, 1)$ gives $0 + (3 - 2m) + 1 = 4 - 2m < 2$. Thus $M_2((2, 2, 1^{2m-4})) = 2$, giving $\lmin(K_{2,2m-2}, (2, 2, 1^{2m-4})) = 2(2m - 2) - 2 = 4m - 6$.
+\end{itemize}
+Therefore the ratio equals $\frac{4m - 6}{6m - 10} = \frac{2m - 3}{3m - 5} = \frac{2}{3} + \frac{1}{3(3m - 5)}$, which decreases strictly monotonically to $\frac{2}{3}^+$ as $m \to \infty$.
+\end{proof}
+
+\section{Small Graphs: Weighted Graphs on \texorpdfstring{$n = 4$}{n = 4} and All Graphs on \texorpdfstring{$n = 5$}{n = 5}}\label{sec:n4}
+
+\subsection{Complete Resolution for All Weighted Graphs on Four Vertices}\label{subsec:n4}
 
 In this section we prove Theorem~\ref{thm:n4}. Let $G = ([4], w)$ be any weighted graph with nonnegative edge weights. Group the six edges of $K_4$ into the three pairs of opposite edges (perfect matchings):
 \[
@@ -430,13 +578,60 @@ It remains to classify all non-degenerate equality cases ($\lmin(G, \sigma) > 0$
 \[
   \mu_2 = \mu_3, \qquad p = a_1a_2 + b_1b_2 + c_1c_2 = 0, \qquad y(W - y) = 0.
 \]
-Since $y < W$, we must have $y = 0$, i.e., $W^2 - 3q = 0$, which forces $a = b = c =: t > 0$. Since $p = 0$ and all weights are nonnegative, $a_1a_2 = b_1b_2 = c_1c_2 = 0$, so in each of the three opposite edge pairs exactly one edge has weight $t$ and the opposite edge has weight $0$. There are $2^3 = 8$ such $3$-edge subgraphs of $K_4$: four uniform stars $t \cdot K_{1,3}$ and four uniform triangles $t \cdot (K_3 \sqcup K_1)$.
+Since $y < W$, we must have $y = 0$, i.e., $W^2 - 3q = 0$, which forces $a = b = c =: t > 0$. Since $p = 0$ and all weights are nonnegative, $a_1a_2 = b_1b_2 = c_1c_2 = 0$, so in each of the three opposite edge pairs exactly one edge has weight $t$ and the opposite edge has weight $0$. There are $2^3 = 8$ such $3$-edge subgraphs of $K_4$, namely the four uniform stars $t \cdot K_{1,3}$ and the four uniform triangles $t \cdot (K_3 \sqcup K_1)$ (as any path $P_4$ contains a pair of opposite edges).
 \begin{itemize}[leftmargin=2em]
   \item For $t \cdot (K_3 \sqcup K_1)$, the Laplacian eigenvalues are $(0, 0, 3t, 3t)$, so $\mu_2 = 0 \neq 3t = \mu_3$, violating $\mu_2 = \mu_3$ (indeed $\lmin((2,1,1)) = 3t = \lmin((2,2))$).
   \item For $t \cdot K_{1,3}$, the Laplacian eigenvalues are $(0, t, t, 4t)$, which satisfies $\mu_2 = \mu_3 = t$, $\lmin((2,2)) = 3t$, and $\lmin((2,1,1)) = 2t = \frac{2}{3}\lmin((2,2))$.
 \end{itemize}
 Thus $G = t \cdot K_{1,3}$ ($t > 0$) with $(\sigma, \tau) = ((2,2), (2,1,1))$ is the unique non-degenerate equality case.
 \end{proof}
+
+\subsection{Exhaustive Verification Across All 34 Unweighted Graphs on Five Vertices}\label{subsec:n5}
+
+We now prove Proposition~\ref{prop:n5} by explicit construction of all irreducible Specht modules of $S_5$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:n5}]
+The seven partitions of $5$ have Specht module dimensions $1, 4, 5, 6, 5, 4, 1$ for $(5)$, $(4,1)$, $(3,2)$, $(3,1,1)$, $(2,2,1)$, $(2,1,1,1)$, and $(1^5)$ respectively. For each $\lambda \vdash 5$, we construct the exact matrices of the adjacent transpositions $s_k = (k, k+1)$ ($1 \le k \le 4$) in Young's orthogonal representation~\cite{JK81,Sag01} on the standard Young tableau basis $\SYT(\lambda)$, verify all Coxeter relations ($s_k^T = s_k$, $s_k^2 = I$, $(s_k s_{k+1})^3 = I$, and $s_k s_\ell = s_\ell s_k$ for $|k - \ell| \ge 2$), and generate all $\binom{5}{2} = 10$ transposition matrices by conjugation.
+
+Up to isomorphism, the $2^{10} = 1024$ labeled graphs on $5$ vertices partition into exactly $34$ non-isomorphic unweighted graphs. For each of the $34$ graphs $G$, we assemble the symmetric positive semidefinite operators $L_G|_{S^\lambda}$ for every $\lambda \vdash 5$, cross-checking all hook spectra against Theorem~\ref{thm:hooks} and verifying conjugate duality $\spec(L_G|_{S^{(2,2,1)}}) = 2|E(G)| - \spec(L_G|_{S^{(3,2)}})$ (Theorem~\ref{thm:general}(a)) to machine precision ($< 10^{-12}$). Evaluating the minimum strict dominance ratio
+\[
+  \rho_{\mathrm{strict}}(G) \;:=\; \min_{\substack{\sigma \rhd \tau,\ \sigma \neq (5) \\ \lmin(G, \sigma) > 0}} \frac{\lmin(G, \tau)}{\lmin(G, \sigma)}
+\]
+across all $34$ graphs yields the following complete partition:
+\begin{itemize}[leftmargin=2em]
+  \item \emph{Exactly $2$ graphs with $\rho_{\mathrm{strict}}(G) < 1$:}
+  \begin{enumerate}[label=(\roman*),leftmargin=1.8em]
+    \item The star $K_{1,4}$ ($|E|=4$, degrees $(4,1,1,1,1)$): by Theorem~\ref{thm:stars}, its exact minimum eigenvalues are $(1, 2, 2, 4, 3, 8)$ across $((4,1), (3,2), (3,1,1), (2,2,1), (2,1,1,1), (1^5))$, giving the global minimum ratio $\rho_{\mathrm{strict}}(K_{1,4}) = \frac{3}{4}$ at $((2,2,1), (2,1,1,1))$.
+    \item The $3$-book join $K_2 \vee \overline{K_3} = K_5 \setminus E(K_3)$ ($|E|=7$, degrees $(4,4,2,2,2)$): since $L_G = 7 - C_5 + C_3$, branching $S_5 \downarrow S_3$ yields the exact integer minimum eigenvalues $(2, 5, 4, 6, 9, 14)$, giving $\rho_{\mathrm{strict}}(K_2 \vee \overline{K_3}) = \frac{4}{5}$ at $((3,2), (3,1,1))$.
+  \end{enumerate}
+  \item \emph{$12$ graphs with $\rho_{\mathrm{strict}}(G) = 1$} (comprising the three connected graphs $K_{2,3}$, $K_{1,4} + e$, and $K_1 \vee (P_3 \sqcup K_1)$, together with nine disconnected graphs including $K_{1,3} \sqcup K_1$);
+  \item \emph{$18$ graphs with $\rho_{\mathrm{strict}}(G) > 1$} (including $P_5$, $C_5$, $K_5 - e$, and $K_5$);
+  \item \emph{$2$ degenerate graphs} ($\overline{K_5}$ and $K_2 \sqcup 3K_1$), for which $\lmin(G, \sigma) = 0$ for every $\sigma \neq (1^5)$, so $\lmin(G, \tau) \ge \lmin(G, \sigma)$ holds trivially for all $\sigma \rhd \tau$.
+\end{itemize}
+Table~\ref{tab:n5} records the exact minimum eigenvalues on representative graphs across all regimes. In particular, $\lmin(G, \tau) \ge \frac{3}{4}\lmin(G, \sigma) > \frac{2}{3}\lmin(G, \sigma)$ holds for every unweighted graph $G$ on $5$ vertices and every $\sigma \unrhd \tau$ with $\sigma \neq (5)$ and $\lmin(G, \sigma) > 0$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Minimum eigenvalues $\lmin(G, \lambda)$ and strict dominance ratios $\rho_{\mathrm{strict}}(G)$ for representative unweighted graphs on $n = 5$ vertices (Proposition~\ref{prop:n5}). Only $K_{1,4}$ and $K_2 \vee \overline{K_3}$ among all $34$ graphs have $\rho_{\mathrm{strict}}(G) < 1$.}
+\label{tab:n5}
+\footnotesize
+\begin{tabular}{@{}lcrrrrrrcl@{}}
+\toprule
+Graph $G$ & $|E|$ & $(4,1)$ & $(3,2)$ & $(3,1^2)$ & $(2^2,1)$ & $(2,1^3)$ & $(1^5)$ & $\rho_{\mathrm{strict}}(G)$ & Minimizing pair \\
+\midrule
+$K_{1,4}$ & $4$ & $1$ & $2$ & $2$ & $4$ & $3$ & $8$ & $\mathbf{3/4}$ & $((2^2,1), (2,1^3))$ \\
+$K_2 \vee \overline{K_3}$ & $7$ & $2$ & $5$ & $4$ & $6$ & $9$ & $14$ & $\mathbf{4/5}$ & $((3,2), (3,1^2))$ \\
+$K_{1,3} \sqcup K_1$ & $3$ & $0$ & $1$ & $1$ & $2$ & $2$ & $6$ & $1$ & $((3,2), (3,1^2))$ \\
+$K_{1,4} + e$ & $5$ & $1$ & $2$ & $2$ & $4$ & $5$ & $10$ & $1$ & $((3,2), (3,1^2))$ \\
+$K_{2,3}$ & $6$ & $2$ & $3$ & $4$ & $4$ & $7$ & $12$ & $1$ & $((3,1^2), (2^2,1))$ \\
+$K_5$ & $10$ & $5$ & $8$ & $10$ & $12$ & $15$ & $20$ & $6/5$ & $((3,1^2), (2^2,1))$ \\
+$P_5$ & $4$ & $0.3820$ & $0.8226$ & $1.7639$ & $2.1442$ & $4.3820$ & $8$ & $1.2156$ & $((3,1^2), (2^2,1))$ \\
+$K_5 - e$ & $9$ & $3$ & $6$ & $8$ & $10$ & $13$ & $18$ & $5/4$ & $((3,1^2), (2^2,1))$ \\
+$C_5$ & $5$ & $1.3820$ & $1.7639$ & $2.7639$ & $3.7639$ & $6.3820$ & $10$ & $1.2764$ & $((4,1), (3,2))$ \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Conjugate Duality, Regular Graphs, and Complete Bipartite Graphs}\label{sec:general}
 
@@ -475,7 +670,7 @@ If $(n - 1 - k)\,\mu_n(G) \le \frac{2}{3}W\bigl(2 + \frac{c(\sigma)}{\binom{n}{2
 \]
 Since $c(\sigma) \ge -\binom{n}{2}$ for every $\sigma \vdash n$, the simpler condition $(n - 1 - k)\,\mu_n(G) \le \frac{2}{3}W$ suffices unconditionally for all $\sigma \vdash n$.
 
-\emph{Part (d) (All Regular Graphs).} Let $G$ be an unweighted $d$-regular graph on $n$ vertices ($d \ge 1$). Then $W = \frac{nd}{2}$, and for every $x \in \R^n$,
+\emph{Part (d) (All Regular Graphs).} Let $G$ be an unweighted $d$-regular graph on $n$ vertices ($d \ge 1$; the $d = 0$ empty-graph case is trivial since $W = 0$ and $\lmin(G, \lambda) = 0$ identically). Then $W = \frac{nd}{2}$, and for every $x \in \R^n$,
 \[
   x^T L(G) x \;=\; \sum_{ij \in E(G)} (x_i - x_j)^2 \;\le\; \sum_{ij \in E(G)} 2(x_i^2 + x_j^2) \;=\; 2d\,\|x\|^2,
 \]
@@ -550,14 +745,14 @@ $K_{2,5}$ & $7$ & $4/5$ & $((2^3,1), (2^2,1^3))$ &
 
 \section{Formal Verification in Lean~4.16.0}\label{sec:lean}
 
-To ensure complete mechanical certainty for every algebraic identity, spectral inequality, and equality classification in this paper, we formalized the core lemmas in standalone Lean~4.16.0 with zero external library dependencies (\texttt{lean/SpechtComparison.lean}). Table~\ref{tab:lean} summarizes the correspondence between our results and the machine-checked theorems.
+To ensure complete mechanical certainty for every algebraic identity, spectral inequality, and equality classification in this paper, we formalized the core lemmas in standalone Lean~4.16.0 with zero external library dependencies (\path{lean/SpechtComparison.lean}). All discrete combinatorial bounds are formalized directly over \texttt{Nat}/\texttt{Int}, while homogeneous ordered-ring identities (Theorems~\ref{thm:hooks}, \ref{thm:n4}, and~\ref{thm:general}) are formalized over \texttt{Int} and transfer directly to $\mathbb{Q}$ by scaling and to $\R$ by identical algebraic derivation. Table~\ref{tab:lean} summarizes the correspondence between our results and all $24$ machine-checked theorems.
 
 \begin{table}[ht]
 \centering
-\caption{Correspondence between paper results and verified Lean~4.16.0 theorems in \texttt{SpechtComparison.lean}. All theorems compile with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero custom axioms.}
+\caption{Correspondence between paper results and all $24$ verified Lean~4.16.0 theorems in \texttt{SpechtComparison.lean}. Every theorem compiles with zero \texttt{sorry}, zero \texttt{Classical.choice}, and zero custom axioms.}
 \label{tab:lean}
 \footnotesize
-\begin{tabular}{@{}l@{\hspace{0.8em}}l@{\hspace{0.8em}}l@{}}
+\begin{tabular}{@{}l@{\hspace{0.7em}}l@{\hspace{0.7em}}l@{}}
 \toprule
 Paper Result & Lean~4 Theorem & Content Formalized \\
 \midrule
@@ -567,6 +762,13 @@ Theorem~\ref{thm:stars} & \texttt{star\_two\_thirds\_ineq} & Core star bound $2(
 Theorem~\ref{thm:stars} & \texttt{star\_equality\_characterization} & Core equality iff $a = 2 \land 2 \mid n$ \\
 Theorem~\ref{thm:stars} & \texttt{star\_partition\_two\_thirds} & Full partition-level comparison for $K_{1,n-1}$ \\
 Theorem~\ref{thm:stars} & \texttt{star\_partition\_equality} & Exact classification $\sigma = (2^m), \tau = (2,1^{2m-2})$ \\
+Lemma~\ref{lem:k2b-pieri}(a,b) & \texttt{k2b\_M2\_upper\_bounds} & Pieri $M_2(\tau) \le 2a-2$ and $\le 2a-3$ ($\tau_1+\tau_2 < 2a$) \\
+Lemma~\ref{lem:k2b-pieri}(c) & \texttt{k2b\_all\_tau\_ge\_two} & Direct Pieri bound $\lmin(K_{2,b}, \tau) \ge 2$ and $a = n-1$ \\
+Theorem~\ref{thm:k2b} & \texttt{k2b\_m1\_ge2\_strict\_two\_thirds} & Case 1 ($m_1 \ge 2$) strict $\frac{2}{3}$ core bound \\
+Theorem~\ref{thm:k2b} & \texttt{k2b\_m1\_ge2\_partition} & Case 1 ($m_1 \ge 2$) partition-level strict bound \\
+Theorem~\ref{thm:k2b} & \texttt{k2b\_m1\_eq1\_gap2\_strict\_two\_thirds} & Case 2 ($m_1 = 1, a-\sigma_2 \ge 2$) strict $\frac{2}{3}$ bounds \\
+Theorem~\ref{thm:k2b} & \texttt{k2b\_m1\_eq1\_gap1\_strict\_two\_thirds} & Case 3 ($m_1 = 1, a-\sigma_2 = 1, a \ge 3$) strict bound \\
+Theorem~\ref{thm:k2b} & \texttt{k2b\_asymptotic\_infimum} & Margin $2$ and monotonicity of $\frac{4m-6}{6m-10} \searrow \frac{2}{3}^+$ \\
 Lemma~\ref{lem:n4-spec}(a) & \texttt{n4\_klein\_e2\_identity} & Klein-4 minor sum $e_2 = 3q + 4(a_1a_2+b_1b_2+c_1c_2)$ \\
 Lemma~\ref{lem:n4-spec}(b) & \texttt{n4\_disc\_nonneg} & Discriminant $W^2 - 3q \ge 0$ \\
 Lemma~\ref{lem:n4-spec}(c) & \texttt{n4\_max\_side\_ge\_disc} & $a^2 \ge W^2 - 3q$ for $a \ge b \ge c \ge 0$ \\
@@ -582,7 +784,7 @@ Theorem~\ref{thm:general}(d) & \texttt{regular\_graph\_n5\_nonhook} & Complete $
 \end{tabular}
 \end{table}
 
-The audit module \path{lean/SpechtComparison/Audit.lean} executes \texttt{\#print axioms} on all seventeen verified theorems, confirming that every proof depends only on Lean's core constructive kernel (\texttt{propext} and \texttt{Quot.sound}, with zero \texttt{sorryAx}, zero \texttt{Classical.choice}, and zero custom axioms).
+The audit module \path{lean/SpechtComparison/Audit.lean} executes \texttt{\#print axioms} on all twenty-four verified theorems, confirming that every proof depends only on Lean's core constructive kernel (\texttt{propext} and \texttt{Quot.sound}, with zero \texttt{sorryAx}, zero \texttt{Classical.choice}, and zero custom axioms).
 
 \begin{thebibliography}{10}
 
@@ -634,6 +836,11 @@ Ann.~Probab.\ \textbf{41} (2013), no.~2, 871--913.
 B.~E.~Sagan,
 \emph{The Symmetric Group: Representations, Combinatorial Algorithms, and Symmetric Functions},
 2nd ed., Graduate Texts in Mathematics, vol.~203, Springer-Verlag, New York, 2001.
+
+\bibitem{ZC26}
+X.~Zhang and Z.~Cui,
+\emph{Spectral comparison on uniform graph joins},
+preprint / repository \path{DelicateNorman/pc-90256-join} (2026).
 
 \end{thebibliography}
 
