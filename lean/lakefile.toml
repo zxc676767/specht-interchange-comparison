@@ -1,0 +1,6 @@
+name = "specht_comparison"
+version = "0.1.0"
+defaultTargets = ["SpechtComparison", "SpechtComparison.Audit"]
+
+[[lean_lib]]
+name = "SpechtComparison"
